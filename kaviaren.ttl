@@ -1,0 +1,574 @@
+@prefix : <http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren> .
+
+<http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#maPlatbu
+:maPlatbu rdf:type owl:ObjectProperty ;
+          rdfs:domain :Objednavka ;
+          rdfs:range :Platba .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#maZamestnanca
+:maZamestnanca rdf:type owl:ObjectProperty ;
+               owl:inverseOf :pracujeV ;
+               rdfs:domain :Kaviaren ;
+               rdfs:range :Zamestnanec .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#navstivil
+:navstivil rdf:type owl:ObjectProperty ;
+           rdfs:domain :Zakaznik ;
+           rdfs:range :Kaviaren .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#objednal
+:objednal rdf:type owl:ObjectProperty ;
+          rdfs:domain :Zakaznik ;
+          rdfs:range :Objednavka .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#obsahuje
+:obsahuje rdf:type owl:ObjectProperty ;
+          rdfs:domain :Objednavka ;
+          rdfs:range :Produkt .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#obsluhuje
+:obsluhuje rdf:type owl:ObjectProperty ;
+           rdfs:domain :Casnik ;
+           rdfs:range :Zakaznik .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#ponuka
+:ponuka rdf:type owl:ObjectProperty ;
+        rdfs:domain :Kaviaren ;
+        rdfs:range :Produkt .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#pouzivaIngredienciu
+:pouzivaIngredienciu rdf:type owl:ObjectProperty ;
+                     rdfs:domain :Produkt ;
+                     rdfs:range :Ingrediencia .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#pracujeV
+:pracujeV rdf:type owl:ObjectProperty ;
+          rdfs:domain :Zamestnanec ;
+          rdfs:range :Kaviaren .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#sediPri
+:sediPri rdf:type owl:ObjectProperty ;
+         rdfs:domain :Zakaznik ;
+         rdfs:range :Stol .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#maCenu
+:maCenu rdf:type owl:DatatypeProperty ;
+        rdfs:domain :Produkt ;
+        rdfs:range xsd:decimal .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#maNazov
+:maNazov rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Produkt ;
+         rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Americano
+:Americano rdf:type owl:Class ;
+           rdfs:subClassOf :Kava .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Barista
+:Barista rdf:type owl:Class ;
+         rdfs:subClassOf :Zamestnanec ;
+         owl:disjointWith :Casnik .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#BylinkovyCaj
+:BylinkovyCaj rdf:type owl:Class ;
+              rdfs:subClassOf :Caj .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Caj
+:Caj rdf:type owl:Class ;
+     rdfs:subClassOf :Napoj ;
+     owl:disjointWith :Kava .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Cappuccino
+:Cappuccino rdf:type owl:Class ;
+            rdfs:subClassOf :Kava .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Casnik
+:Casnik rdf:type owl:Class ;
+        rdfs:subClassOf :Zamestnanec ;
+        owl:disjointWith :Manazer .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Cheesecake
+:Cheesecake rdf:type owl:Class ;
+            rdfs:subClassOf :Dezert .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#CiernyCaj
+:CiernyCaj rdf:type owl:Class ;
+           rdfs:subClassOf :Caj .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Cukor
+:Cukor rdf:type owl:Class ;
+       rdfs:subClassOf :Ingrediencia .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Dezert
+:Dezert rdf:type owl:Class ;
+        rdfs:subClassOf :Jedlo .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Dzus
+:Dzus rdf:type owl:Class ;
+      rdfs:subClassOf :StudenyNapoj .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Espresso
+:Espresso rdf:type owl:Class ;
+          rdfs:subClassOf :Kava .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Hotovost
+:Hotovost rdf:type owl:Class ;
+          rdfs:subClassOf :Platba ;
+          owl:disjointWith :PlatobnaKarta .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Ingrediencia
+:Ingrediencia rdf:type owl:Class ;
+              rdfs:subClassOf :Kaviaren .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Jedlo
+:Jedlo rdf:type owl:Class ;
+       rdfs:subClassOf :Produkt ;
+       owl:disjointWith :Napoj .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Kava
+:Kava rdf:type owl:Class ;
+      rdfs:subClassOf :Napoj .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Kaviaren
+:Kaviaren rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :maZamestnanca ;
+                            owl:someValuesFrom :Zamestnanec
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :ponuka ;
+                            owl:someValuesFrom :Produkt
+                          ] .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#KavoveZrno
+:KavoveZrno rdf:type owl:Class ;
+            rdfs:subClassOf :Ingrediencia .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#KavovyNapoj
+:KavovyNapoj rdf:type owl:Class ;
+             owl:equivalentClass [ owl:intersectionOf ( :Napoj
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty :pouzivaIngredienciu ;
+                                                          owl:someValuesFrom :KavoveZrno
+                                                        ]
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Kolac
+:Kolac rdf:type owl:Class ;
+       rdfs:subClassOf :Jedlo .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#LadovaKava
+:LadovaKava rdf:type owl:Class ;
+            rdfs:subClassOf :StudenyNapoj .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Latte
+:Latte rdf:type owl:Class ;
+       rdfs:subClassOf :Kava .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Limonada
+:Limonada rdf:type owl:Class ;
+          rdfs:subClassOf :StudenyNapoj .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#MalyStol
+:MalyStol rdf:type owl:Class ;
+          rdfs:subClassOf :Stol ;
+          owl:disjointWith :VelkyStol .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Manazer
+:Manazer rdf:type owl:Class ;
+         rdfs:subClassOf :Zamestnanec .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Mlieko
+:Mlieko rdf:type owl:Class ;
+        rdfs:subClassOf :Ingrediencia .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Muffin
+:Muffin rdf:type owl:Class ;
+        rdfs:subClassOf :Dezert .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Napoj
+:Napoj rdf:type owl:Class ;
+       rdfs:subClassOf :Produkt .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Objednavka
+:Objednavka rdf:type owl:Class ;
+            rdfs:subClassOf :Kaviaren ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :maPlatbu ;
+                              owl:someValuesFrom :Platba
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :obsahuje ;
+                              owl:someValuesFrom :Produkt
+                            ] .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#ObjednavkaJedlo
+:ObjednavkaJedlo rdf:type owl:Class ;
+                 rdfs:subClassOf :Objednavka .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#ObjednavkaNapoj
+:ObjednavkaNapoj rdf:type owl:Class ;
+                 rdfs:subClassOf :Objednavka .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Osoba
+:Osoba rdf:type owl:Class ;
+       rdfs:subClassOf :Kaviaren .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Platba
+:Platba rdf:type owl:Class ;
+        rdfs:subClassOf :Kaviaren .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#PlatobnaKarta
+:PlatobnaKarta rdf:type owl:Class ;
+               rdfs:subClassOf :Platba .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Produkt
+:Produkt rdf:type owl:Class ;
+         rdfs:subClassOf :Kaviaren ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :maCenu ;
+                           owl:allValuesFrom xsd:decimal
+                         ] ,
+                         [ rdf:type owl:Restriction ;
+                           owl:onProperty :maNazov ;
+                           owl:allValuesFrom xsd:string
+                         ] .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Sendvic
+:Sendvic rdf:type owl:Class ;
+         rdfs:subClassOf :Jedlo .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Sirup
+:Sirup rdf:type owl:Class ;
+       rdfs:subClassOf :Ingrediencia .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Stol
+:Stol rdf:type owl:Class ;
+      rdfs:subClassOf :Kaviaren .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#StudenyNapoj
+:StudenyNapoj rdf:type owl:Class ;
+              rdfs:subClassOf :Napoj .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Tiramisu
+:Tiramisu rdf:type owl:Class ;
+          rdfs:subClassOf :Dezert .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#VelkyStol
+:VelkyStol rdf:type owl:Class ;
+           rdfs:subClassOf :Stol .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Zakaznik
+:Zakaznik rdf:type owl:Class ;
+          rdfs:subClassOf :Osoba ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :navstivil ;
+                            owl:someValuesFrom :Kaviaren
+                          ] ;
+          owl:disjointWith :Zamestnanec .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Zamestnanec
+:Zamestnanec rdf:type owl:Class ;
+             rdfs:subClassOf :Osoba ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :pracujeV ;
+                               owl:someValuesFrom :Kaviaren
+                             ] .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#ZelenyCaj
+:ZelenyCaj rdf:type owl:Class ;
+           rdfs:subClassOf :Caj .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Americano
+:Americano rdf:type owl:NamedIndividual ,
+                    :Americano ;
+           :pouzivaIngredienciu :KavoveZrno ;
+           :maCenu 2.50 ;
+           :maNazov "Americano"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#CafeCentral
+:CafeCentral rdf:type owl:NamedIndividual ,
+                      :Kaviaren ;
+             :ponuka :Americano ,
+                     :Cappuccino ,
+                     :Cheesecake1 ,
+                     :CiernyCaj1 ,
+                     :Dzus1 ,
+                     :Espresso ,
+                     :LadovaKava1 ,
+                     :Latte ,
+                     :Limonada1 ,
+                     :Muffin1 ,
+                     :Tiramisu1 ,
+                     :ZelenyCaj1 .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Cappuccino
+:Cappuccino rdf:type owl:NamedIndividual ,
+                     :Cappuccino ;
+            :pouzivaIngredienciu :KavoveZrno ,
+                                 :Mlieko ;
+            :maCenu 3.20 ;
+            :maNazov "Cappuccino"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Cheesecake1
+:Cheesecake1 rdf:type owl:NamedIndividual ,
+                      :Cheesecake ;
+             :maCenu 3.50 ;
+             :maNazov "Cheesecake"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#CiernyCaj1
+:CiernyCaj1 rdf:type owl:NamedIndividual ,
+                     :CiernyCaj ;
+            :maCenu 2.30 ;
+            :maNazov "Cierny caj"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Cukor
+:Cukor rdf:type owl:NamedIndividual ,
+                :Cukor .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Dzus1
+:Dzus1 rdf:type owl:NamedIndividual ,
+                :Dzus ;
+       :maCenu 2.60 ;
+       :maNazov "Dzus"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Espresso
+:Espresso rdf:type owl:NamedIndividual ,
+                   :Espresso ;
+          :pouzivaIngredienciu :KavoveZrno ;
+          :maCenu 2.00 ;
+          :maNazov "Espresso"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Jana
+:Jana rdf:type owl:NamedIndividual ,
+               :Casnik ;
+      :pracujeV :CafeCentral .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#KavoveZrno
+:KavoveZrno rdf:type owl:NamedIndividual ,
+                     :KavoveZrno .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#LadovaKava1
+:LadovaKava1 rdf:type owl:NamedIndividual ,
+                      :LadovaKava ;
+             :pouzivaIngredienciu :KavoveZrno ,
+                                  :Mlieko ;
+             :maCenu 3.80 ;
+             :maNazov "Ladova kava"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Latte
+:Latte rdf:type owl:NamedIndividual ,
+                :Latte ;
+       :pouzivaIngredienciu :KavoveZrno ,
+                            :Mlieko ;
+       :maCenu 3.50 ;
+       :maNazov "Latte"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Limonada1
+:Limonada1 rdf:type owl:NamedIndividual ,
+                    :Limonada ;
+           :maCenu 2.70 ;
+           :maNazov "Limonada"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Lucia
+:Lucia rdf:type owl:NamedIndividual ,
+                :Zakaznik ;
+       :navstivil :CafeCentral ;
+       :objednal :Objednavka1 ;
+       :sediPri :Stol1 .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Marek
+:Marek rdf:type owl:NamedIndividual ,
+                :Zakaznik ;
+       :navstivil :CafeCentral ;
+       :objednal :Objednavka2 ;
+       :sediPri :Stol3 .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Martin
+:Martin rdf:type owl:NamedIndividual ,
+                 :Barista ;
+        :pracujeV :CafeCentral .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Mlieko
+:Mlieko rdf:type owl:NamedIndividual ,
+                 :Mlieko .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Muffin1
+:Muffin1 rdf:type owl:NamedIndividual ,
+                  :Muffin ;
+         :maCenu 2.80 ;
+         :maNazov "Muffin"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Objednavka1
+:Objednavka1 rdf:type owl:NamedIndividual ,
+                      :ObjednavkaJedlo ;
+             :maPlatbu :Platba1 ;
+             :obsahuje :Cappuccino ,
+                       :Cheesecake1 .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Objednavka2
+:Objednavka2 rdf:type owl:NamedIndividual ,
+                      :ObjednavkaJedlo ;
+             :maPlatbu :Platba2 ;
+             :obsahuje :Espresso ,
+                       :Muffin1 .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Peter
+:Peter rdf:type owl:NamedIndividual ,
+                :Manazer ;
+       :pracujeV :CafeCentral .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Platba1
+:Platba1 rdf:type owl:NamedIndividual ,
+                  :Hotovost .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Platba2
+:Platba2 rdf:type owl:NamedIndividual ,
+                  :PlatobnaKarta .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Sirup
+:Sirup rdf:type owl:NamedIndividual ,
+                :Sirup .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Stol1
+:Stol1 rdf:type owl:NamedIndividual ,
+                :MalyStol .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Stol2
+:Stol2 rdf:type owl:NamedIndividual ,
+                :MalyStol .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Stol3
+:Stol3 rdf:type owl:NamedIndividual ,
+                :VelkyStol .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Stol4
+:Stol4 rdf:type owl:NamedIndividual ,
+                :VelkyStol .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#Tiramisu1
+:Tiramisu1 rdf:type owl:NamedIndividual ,
+                    :Tiramisu ;
+           :maCenu 3.80 ;
+           :maNazov "Tiramisu"^^xsd:string .
+
+
+###  http://www.semanticweb.org/kaviaren/ontologies/2026/10/kaviaren#ZelenyCaj1
+:ZelenyCaj1 rdf:type owl:NamedIndividual ,
+                     :ZelenyCaj ;
+            :maCenu 2.50 ;
+            :maNazov "Zeleny caj"^^xsd:string .
+
+
+###  Generated by the OWL API (version 4.5.13) https://github.com/owlcs/owlapi
